@@ -1,0 +1,20 @@
+# Render Blueprint - تطبيق حصة العنزي التعليمي
+# ======================================================
+# هذا الملف يُستخدم للنشر التلقائي على Render
+
+services:
+  - type: web
+    name: hessa-alanazi-backend
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: EMERGENT_LLM_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.0
